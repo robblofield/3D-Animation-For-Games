@@ -33,7 +33,103 @@ We will start the demo in the `Layout1 workspace inside of a new Blender project
 Next we're going to make an armature that represents a humanoid creature. Its main chain will be the spine, with two separate chains coming off either side for arm/legs chains
 
 ### Rigging Practice
+Scene Setup
+- Import the `characterMeshOnly.fbx` file from Moodle
+> Note this mesh comes from a free Kenny asset pack
+- Move 3D cursor to world origin `Shift+S > cursor to world origin`
+- `Shift+A > Armature` to make a new armature, our origin point will be at world origin
+- Don't move it in object mode, switch to `Edit Mode`
+- Move the bone upwards to the pelviswith `G > Z`
+>Note we now cant see the bone
+- Set to `in Front` via right side bar `object tab > Viewport Display > In Front = true`
+- Select tail of the bone and bring it up to the bottom of the neck
+- Subdivide the bone to make 3 sections
+- select tail of the final child and press `E > Z` to extrude a neck, and repeat for a final head bone
+- Go into side view and manipulate the bones to align to the character's spine
+
+#### Rigging Challenge - Leg
+Create a chain of four bones going down the leg from Hip -> Toe (Upper, Lower, Foot, Toe)
+- Create a new Bone
+- Move/Roate/Scale it into place for the Upper leg
+- Extrdue and position the rest of the leg bones
+- Make sure a slight bend in the knee is present
+
+#### Rigging Challenge - Arm
+Now create a chain for the arm, We will duplicate the top spine bone as a shoulder, then extrude the chain down the arm (Shoulder, Upper Arm, Lower Arm, Hand, Fingers 1/2/3, Thumb 1/2/3)
+- Duplicate top spine bone
+- Move it to upper arm (note parenting dotted line from spine to upper arm)
+- Extrude a lower arm
+- Extrude Hand
+- Extrude Finger1/2/3
+- Duplicate Hand
+- move it to become thumb 1
+- extrude thumb 2/3
+
+#### Clean-Up Bone Roll
+Go to front view and select each bone one by one and use `Ctrl+R` to edit the `Bone Roll` as needed for each bone. just make all bones only show one side from the front view
 
 ### Bone Naming
+Now we have our armature complete (one side of body), we need to rename our bones.
+
+to rename, select a bone and pres `F2` and type a suitable name
+
+> Note for our auto symentry to work we need to name limb bones with a `.L` at the end i.e `UpperArm.L`. when symetryized accross the model, the armature will auto create and name the bone in a mirrored position and named `UpperArm.R` - But only if we name it correctly
+
+Example Names:
+```
+Spine1
+Spine2
+Spine3
+Neck
+Head
+
+UpperLeg.L
+LowerLeg.L
+Foot.L
+Toe.L
+
+UpperArm.L
+LowerArm.L
+Hand.L
+
+Finger1.L
+Finger2.L
+Finger3.L
+
+Thumb1.L
+Thumb2.L
+Thumb3.L
+
+Shoulder.L
+```
+
+### Symetrize and check names
+Select all bones with `A` and then `Right Click > Symetrize` direction `-X to +X`
+
+Now check all your symetrized bones have the correct names and are located correctly.
+
+Don't move any of them unless your model requires you to.
+
+Its gennerally better to keep rigs and their rest poses symetrical - however for non symetrical characters/creatures that isn't possible
+
+> You can turn on sym,etry from the top right of the view port and tweaking bones should now follow with symetry
 
 ### Bone Parenting
+Currently the Legs and shoulders are disconnected from the spine and so do not move around like child objects should in pose mode.
+
+We want the Arm to be a child of the shoulder and the shoulder to be a child of the Spine3 bone. Currently the arm is a child of Spine2 from when we duplicated it and the shoulder is orphaned
+> Before we begin, lets turn on X symettry so that the parenting happens accross left/right bones at the same time
+
+- Select Upper arm and `ALT+P` to clear parent, then select the shoulder and `CTRL+P` to parent it using `Keep Offset`
+> The dotted lines should now show between upper arm and shoulder
+- Now parent the `Shoulder` to `Spine3` with `keep offset`
+- Now parent the `UpperLeg` bone to the `Spine1` bone with `keep offset`
+- Now parent the `Thumb1` to the `Hand` with `keep offset`
+
+### Turn off Mesh Visability
+We are not going to look at driving our mesh at all today, as without learning how to manually weight paint our mesh, our only real option is to use automatics weights which do not provide a good enough result.
+## Break - 20 minutes
+
+
+
+
