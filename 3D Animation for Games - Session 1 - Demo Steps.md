@@ -130,6 +130,16 @@ We want the Arm to be a child of the shoulder and the shoulder to be a child of 
 We are not going to look at driving our mesh at all today, as without learning how to manually weight paint our mesh, our only real option is to use automatics weights which do not provide a good enough result.
 ## Break - 20 minutes
 
+## IK Contraints
+Next we need to apply constraints on our bones to setup our legs to use Inverse Kinematics
+> IK hand placement is also an option, but for this exercise we will use FK Arm/Hand rigging
 
+### What do we need for IK to work?
+1. IK Target
+- An extra bone coming out from the `Foot`
+- Bone represents "where" we want the foot to end up
+- Bone set to "Deform = false" so it doesn't factor into mesh manipulation 
+2. IK Pole
+-
 
 
