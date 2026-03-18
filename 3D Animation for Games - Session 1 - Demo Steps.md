@@ -136,10 +136,84 @@ Next we need to apply constraints on our bones to setup our legs to use Inverse 
 
 ### What do we need for IK to work?
 1. IK Target
-- An extra bone coming out from the `Foot`
+- We want to control the `UpperLeg` and `LowerLeg` from a control point (a chain length of 2)
+- Therefore, we need an extra bone extruded backwards `(E > Y)` from the `Foot`
 - Bone represents "where" we want the foot to end up
-- Bone set to "Deform = false" so it doesn't factor into mesh manipulation 
+- Clear the parent from the IK Target Bone `ALT + P`
+> The IK Target bone should not be controlled by the lower/upper legs that would be its parent if we didn't fix this
+- Rename the Bone `IK-Target.L`
+- In Bone Properties tab, set to "Deform = false" so it doesn't factor into mesh manipulation
+- In `Pose Mode` select Bone constraints tab add `Inverse Kinematics` constraint to the `LowerLeg.L` bone (The last bone in the chain we want to effect)
+    - `Target = Armature`
+    - `Bone = IK-Target.L`
+    - `Pole Target (Leave for now)`
+    - `Chain Length = 2`
+    > Note chain length is how far up the chain do we control via IK - in this instance any higher than 2 would reach the Spine1 bone which as the current root bone would affect all bones in the rig. Chain length 0 defaults to all bones in the rig
+
+    > You can visualise the chains by turning on x-ray mode and seeing the line that gets created showing the chain length
+
+    > Test what happens when you move the IK target with chain length set to either 0 or 3 - your whole rig should pivot around. with chain length 2 you should only have the upper/lower leg move
+
+At this point we have the start of IK control, however we will create an `IK Pole` which will orient the joint to have a functioning knee that can only bend in one direction.
+
 2. IK Pole
--
+- In `Edit mode` select the knee join and `Extrude` a new bone coming out from the `tail of the UpperLeg.L`
+- `ALT+P` to clear parent
+- Move it forward (Y) so it is around 1 foot away from the knee joint
+- In `Bone Properties` set `deform = false`
+- Rename the bone to `IK-Pole.L`
+- Go back into `Pose Mode` and clear any transforms `ALT + G/S/R`
+- Select the Lower Leg and within the IK contraint, add the Pole Target
+> Note that when you add the pole target the leg may rotae 90 degrees in/outwards at the hip. This is due to the recalibration of the world/local axis now that we have a "pole" orienting the joint.
+- use the Pole angle to adjust the rotation `Typically +/- 90/180 degrees` depending on scene/model orientation
 
+### IK Cleanup
+Issue 1 - Currently the foot sinks through the ground, that can be solved by parenting the foot to the IK Target instead of the shin
 
+- Select `Foot.L` Shift select the `IKTarget.L` and parent `CTRL + P` with `Keep Offset`
+
+Issue 2 - If we move the figure high up, the lower leg and foot disconnect and the leg stretches as they are not parented to the leg
+To fix this issue we will add a constraint to the foot so that it copies the location of the `tail` of the `LowerLeg.L`
+- In `Pose Mode` Select the `Foot.L` and add a `Copy Location` Constraint:
+    - `Target = Armature`
+    - `Bone = LowerLeg.L`
+    - `Head(0)/Tail(1) = 1.0`
+The Foot can no longer separate from the Leg
+
+Issue 3 - The IK pole is regularly requiring adjustment because its not updating its position with the IK Target. We can parent the IK Pole to the IK target so that the default behavious is to generally follow the IK target as it moves/rotates in space
+- In `Edit Mode` select `IK-Pole.L` and `Shift Select` the `IK-Target.L` and parent them with `CTRL + P` using `Keep Offset`
+
+Issue 4 - We only have the left side working in IK so we need to symettrize
+- In `Edit Mode` sellect all bones `A` then `Right Click > Symetrize`
+- Test your Right side IK
+
+Issue 5 - We can move our bones around but we dont have a global root bone to move the whole rig in space. We can solve this my making a new bone at world origin that we will name `Root`. we can then parent `Spine1` and `IKTarget.L/R` to `Root`
+- In `Edit Mode` ensure 3D cursor is at world origin `Shift + S > cursor to word origin`
+- Then create a new bone `Shift + A`
+- Rename it `Root`
+- Parent `Spine1`, `IK-Target.L` and `IK-Target.R` to `Root` (`Ctrl + P) using `Keep Offset`
+
+## Homework/Early Finishers
+Now that we have a functioning Humanoid Rig, we want to make it as user friendly as possible. Setting up custom `Bone Colours` and `Bone Shapes` to use in `Pose Mode` can make operating a rig much more intuitive.
+
+> Find the customisation options in: `Bone Properties > Viewport Display > Bone Colour / Pose Bone Colour / Custom Shape
+
+### Customising Rig Controllers - General points
+- Typically Professional rigs colour Left/Right bones different
+    - Often follows this convention:
+    `Left = Red`
+    `Right = Blue`
+    `Central = Yellow`
+    `IK = Green`
+    `Root = Purple`
+- Bone shapes are about functionality, readability and visability
+    - Use: Circles/Discs, Squares, Arcs, Cubes, Spheres, Arrows etc
+    - Don't use: Suzanne etc.
+    - Outline the contours of the body
+    - Keep your art readable
+    - Any 2D/3D mesh can be used in blender as a Bone Shape
+
+### Examples
+See the `Example Rig Customisations` Folder on the Repo and try to adapt your rig control points towards one of these styles.
+
+Ensure you have completed this step before our next class.
