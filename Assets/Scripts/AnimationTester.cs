@@ -8,22 +8,25 @@ public class AnimationTester : MonoBehaviour
 
     private void Update()
     {
-        // Toggle waving on/off with a boolean
+        
+
+        // Point
         if (Input.GetKeyDown(KeyCode.Q)) // check for key input
-        {
-            isWaving = !isWaving; // toggle the boolean to the opposite value
-
-            animator.SetBool("IsWaving", isWaving); // set the boolean value on the animator
-        }
-
-        // Trigger pointing animation with a trigger
-        if (Input.GetKeyDown(KeyCode.E)) // check for key input
         {
             animator.SetTrigger("Point"); // set trigger (triggers are like auto-resetting bools that switch back after they fire)
         }
 
-        // Think about what types of actions would be bools or triggers?
+        // Laugh
+        if (Input.GetKeyDown(KeyCode.W)) // check for key input
+        {
+            animator.SetTrigger("Laugh"); // set trigger (triggers are like auto-resetting bools that switch back after they fire)
+        }
 
-        // As an extension you could use a value instead and transition when a value reaches a given threshold
+        // Run
+        if (Input.GetKeyDown(KeyCode.E)) // check for key input
+        {
+            animator.SetTrigger("Run"); // set trigger (triggers are like auto-resetting bools that switch back after they fire)
+        }
+
     }
 }
